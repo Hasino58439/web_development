@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enhanced Form — Student Submission</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 0; line-height: 1.5; background: #f7f7f8; color: #111; }
+    header, footer { background: #0f172a; color: #fff; padding: 1rem; }
+    header h1, footer p { margin: 0; }
+    nav a { color: #cbd5e1; margin-right: .75rem; text-decoration: none; }
+    nav a:focus, nav a:hover { text-decoration: underline; }
+    main { max-width: 940px; margin: 1.25rem auto; padding: 0 1rem; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 900px) { .grid { grid-template-columns: 2fr 1fr; } }
+    section, aside { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem; }
+    fieldset { border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+    legend { padding: 0 .5rem; font-weight: 600; }
+    .row { display: grid; grid-template-columns: 1fr; gap: .75rem; margin-bottom: .75rem; }
+    @media (min-width: 640px) { .row.two { grid-template-columns: 1fr 1fr; } }
+    label { font-weight: 600; }
+    input, select, textarea { width: 100%; padding: .6rem .7rem; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #e5e7eb; padding: .5rem .6rem; text-align: left; }
+    th { background: #f1f5f9; }
+    caption { caption-side: top; font-weight: 600; margin-bottom: .5rem; }
+    .actions { display: flex; gap: .75rem; margin-top: .5rem; }
+    button { padding: .6rem .9rem; border: 0; border-radius: 8px; cursor: pointer; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #e5e7eb; }
+    .help { font-size: .9rem; color: #475569; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .media { border-radius: 10px; width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Enhanced HTML5 Form</h1>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#signup">Sign Up</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About This Page</h2>
+        <p>This single HTML file shows a clear, accessible layout using semantic tags, lists, a table, media, and a complete HTML5 form with validation.</p>
+        <h3>Key Features</h3>
+        <ul>
+          <li>Semantic structure: <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+          <li>Lists, table, and image media.</li>
+          <li>Form fields with <em>required</em>, <em>placeholder</em>, <em>autocomplete</em>, <em>readonly</em>, and HTML5 validation.</li>
+        </ul>
+        <img class="media" src="https://picsum.photos/960/320" alt="Abstract banner image used as sample media" />
+      </section>
+
+      <aside aria-labelledby="tips-title">
+        <h2 id="tips-title">Quick Tips</h2>
+        <ol>
+          <li>Labels are connected to inputs using the <code>for</code>/<code>id</code> attributes.</li>
+          <li>Use <code>fieldset</code> and <code>legend</code> to group related inputs.</li>
+          <li>Native HTML validation is enabled by default (no <code>novalidate</code> here).</li>
+        </ol>
+
+        <table aria-describedby="tbl-help">
+          <caption>Sample Product Catalog</caption>
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Category</th>
+              <th scope="col">Price ($)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>USB-C Cable</td>
+              <td>Accessories</td>
+              <td>9.99</td>
+            </tr>
+            <tr>
+              <td>Wireless Mouse</td>
+              <td>Peripherals</td>
+              <td>24.50</td>
+            </tr>
+            <tr>
+              <td>Notebook</td>
+              <td>Stationery</td>
+              <td>4.25</td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="tbl-help" class="help">The table above is for layout/semantic demo only.</p>
+      </aside>
+    </div>
+
+    <section id="signup" aria-labelledby="signup-title">
+      <h2 id="signup-title">Sign Up Form</h2>
+      <p class="help">All fields marked with <span aria-hidden="true">*</span><span class="sr-only">required</span> are required.</p>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Account</legend>
+          <div class="row two">
+            <div>
+              <label for="userId">User ID (readonly)</label>
+              <input type="text" id="userId" name="userId" value="USR-2025-0001" readonly />
+            </div>
+            <div>
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+          </div>
+          <div class="row two">
+            <div>
+              <label for="password">Password <span aria-hidden="true">*</span></label>
+              <input type="password" id="password" name="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required />
+            </div>
+            <div>
+              <label for="confirm">Confirm Password <span aria-hidden="true">*</span></label>
+              <input type="password" id="confirm" name="confirm" placeholder="Re-type password" minlength="8" required />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Personal Info</legend>
+          <div class="row two">
+            <div>
+              <label for="firstName">First Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="Hassan" autocomplete="given-name" required />
+            </div>
+            <div>
+              <label for="lastName">Last Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="lastName" name="lastName" placeholder="Suleiman" autocomplete="family-name" required />
+            </div>
+          </div>
+          <div class="row two">
+            <div>
+              <label for="phone">Phone (NG) <span aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="0801 234 5678" inputmode="tel" pattern="^0\d{10}$" aria-describedby="phone-help" required />
+              <div id="phone-help" class="help">Enter 11 digits, starting with 0.</div>
+            </div>
+            <div>
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob" />
+            </div>
+          </div>
+          <div class="row two">
+            <div>
+              <label for="country">Country</label>
+              <input list="countries" id="country" name="country" placeholder="Start typing..." />
+              <datalist id="countries">
+                <option value="Nigeria"></option>
+                <option value="Ghana"></option>
+                <option value="Kenya"></option>
+                <option value="South Africa"></option>
+                <option value="United Kingdom"></option>
+              </datalist>
+            </div>
+            <div>
+              <label for="website">Website</label>
+              <input type="url" id="website" name="website" placeholder="https://example.com" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferences</legend>
+          <div class="row two">
+            <div>
+              <label for="color">Favorite Color</label>
+              <input type="color" id="color" name="color" value="#2563eb" />
+            </div>
+            <div>
+              <label for="range">Satisfaction (0–10)</label>
+              <input type="range" id="range" name="satisfaction" min="0" max="10" step="1" value="7" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <span id="contact-label" class="sr-only">Preferred Contact</span>
+              <label><input type="radio" name="contact" value="email" checked /> Contact by Email</label>
+              <label><input type="radio" name="contact" value="phone" /> Contact by Phone</label>
+            </div>
+            <div>
+              <label><input type="checkbox" name="terms" required /> I agree to the terms</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Upload</legend>
+          <div class="row two">
+            <div>
+              <label for="avatar">Profile Photo</label>
+              <input type="file" id="avatar" name="avatar" accept="image/*" />
+            </div>
+            <div>
+              <label for="role">Role</label>
+              <select id="role" name="role" required>
+                <option value="">Select a role</option>
+                <option>Student</option>
+                <option>Instructor</option>
+                <option>Guest</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <label for="bio">Short Bio</label>
+            <textarea id="bio" name="bio" rows="4" placeholder="Write a short bio..." maxlength="200"></textarea>
+            <div class="help">Max 200 characters.</div>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Submit</button>
+          <button type="reset" class="btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Enhanced Form Demo. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Simple client-side check to ensure password confirmation matches
+    const pwd = document.getElementById('password');
+    const confirm = document.getElementById('confirm');
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function (e) {
+      if (pwd.value !== confirm.value) {
+        confirm.setCustomValidity('Passwords do not match');
+      } else {
+        confirm.setCustomValidity('');
+      }
+    });
+  </script>
+</body>
+</html>
+
