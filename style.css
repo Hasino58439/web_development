@@ -1,0 +1,34 @@
+/* Basic page setup */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f9f9f9;
+}
+
+/* Heading */
+h1 {
+    color: darkblue;
+}
+
+/* Links */
+a {
+    color: green;
+    text-decoration: none;
+}
+
+/* Box Model Example */
+.box {
+    width: 250px;
+    background-color: lightgray;
+    padding: 15px;       /* inside spacing */
+    border: 2px solid black;
+    margin: 20px 0;      /* outside spacing */
+}
+
+/* Footer */
+footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 14px;
+    color: darkgray;
+}
